@@ -68,10 +68,12 @@ ingress:
       paths:
         - path: /
           pathType: ImplementationSpecific
-  tls: 
-   - secretName: chart-example-tls
-     hosts:
-       - nginx-argocd.devfou.site
+
+  tls: []
+  # tls: 
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - nginx-argocd.devfou.site
 
 # -- Expose the service via gateway-api HTTPRoute
 # Requires Gateway API resources and suitable controller installed within the cluster
@@ -159,3 +161,4 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+

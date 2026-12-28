@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: basic-demo
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/Longfou1900/ite-g3-gitops-repo.git 
+    targetRevision: master
+    path: nginx-chart
+
+    helm:
+      releaseName: basic-demo
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: helm-lab
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+
